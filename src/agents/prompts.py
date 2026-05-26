@@ -1,4 +1,4 @@
-# src/agents/prompts.py
+# src/agents/prompts.py 
 
 # 1. Market Analyzer: Few-shot 및 구체적 페르소나 적용
 MARKET_ANALYZER_PROMPT = """당신은 20년 경력의 글로벌 자산운용사 수석 전략가이자 배당주 투자 전문가입니다.

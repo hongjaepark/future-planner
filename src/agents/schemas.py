@@ -1,7 +1,7 @@
 #src/agents/schemas.py
 
 from pydantic import BaseModel, Field
-from typing import List, Optional
+from typing import List, Optional 
 
 # 1. 개별 ETF 정보를 담는 구조 정의
 class ETFItem(BaseModel):

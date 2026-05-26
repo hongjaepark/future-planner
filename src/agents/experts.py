@@ -1,4 +1,4 @@
-# src/agents/experts.py
+# src/agents/experts.py 
 
 import os
 import json
@@ -57,7 +57,7 @@ def market_analyzer(state):
     if feedback:
         prompt_text += f"\n\n[수정 사항]: {feedback}"
 
-    structured_llm = model.with_structured_output(MarketAnalysis)
+    structured_llm = model.with_structured_output(MarketAnalysis, method="function_calling")
     result = structured_llm.invoke(prompt_text)
     return {"market_analysis": result.model_dump_json()}
 
@@ -122,7 +122,7 @@ def tax_finalizer(state):
 위 검증 데이터를 절대적으로 반영하여 리포트 요약과 가이드를 완성하세요."""
 
     # 4. 구조화된 출력을 보장하는 LLM 호출
-    structured_llm = model.with_structured_output(TaxStrategy)
+    structured_llm = model.with_structured_output(TaxStrategy, method="function_calling")
     response = structured_llm.invoke(state["messages"] + [HumanMessage(content=prompt + verification_guide)])
     
     # 5. [할루시네이션 방지] LLM 응답을 딕셔너리로 변환 후 규칙 엔진의 수치를 강제 주입
